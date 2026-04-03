@@ -1,37 +1,39 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
-public class WaterSpawnPoint : MonoBehaviour
+namespace Code
 {
-    [SerializeField] GameObject _waterPrefab;
-    [SerializeField] float _sourceSpawnTime = 0.5f;
-    [SerializeField] bool _updateMode;
-    [SerializeField] bool _handleMode;
-    List<Transform> _spawned = new List<Transform>();
-    float _spawnTime;
-    
-    void Start()
+    public class WaterSpawnPoint : MonoBehaviour
     {
-        _spawnTime = _sourceSpawnTime;
-    }
+        [SerializeField] GameObject _waterPrefab;
+        [SerializeField] float _sourceSpawnTime = 0.5f;
+        [SerializeField] bool _updateMode;
+        [SerializeField] bool _handleMode;
+        List<Transform> _spawned = new List<Transform>();
+        float _spawnTime;
     
-    void Update()
-    {
-        if (!_updateMode)
-            return;
-        _spawnTime -= Time.deltaTime;
-        if (_spawnTime <= 0f)
+        void Start()
         {
-            _spawned.Add(Instantiate(_waterPrefab, transform.position, Quaternion.identity).transform);
             _spawnTime = _sourceSpawnTime;
-            for (int i = 0; i < _spawned.Count; i++)
+        }
+    
+        void Update()
+        {
+            if (!_updateMode)
+                return;
+            _spawnTime -= Time.deltaTime;
+            if (_spawnTime <= 0f)
             {
-                if (Vector3.Distance(_spawned[i].position, transform.position) > 10f)
+                _spawned.Add(Instantiate(_waterPrefab, transform.position, Quaternion.identity).transform);
+                _spawnTime = _sourceSpawnTime;
+                for (int i = 0; i < _spawned.Count; i++)
                 {
-                    Destroy(_spawned[i].gameObject);
-                    _spawned.RemoveAt(i);
-                    i--;
+                    if (Vector3.Distance(_spawned[i].position, transform.position) > 10f)
+                    {
+                        Destroy(_spawned[i].gameObject);
+                        _spawned.RemoveAt(i);
+                        i--;
+                    }
                 }
             }
         }
